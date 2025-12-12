@@ -1,7 +1,7 @@
 import requests
 
-LANGFUSE_URL = "https://api.langfuse.io/v1/trace"  # replace with your endpoint
-LANGFUSE_TOKEN = "YOUR_KEY_HERE"  # replace with your key
+LANGFUSE_URL = "https://api.langfuse.io/v1/trace"
+LANGFUSE_TOKEN = "pk-lf-c31c7388-f004-4ef5-a6d2-12fb51b24f27"
 
 def log_trace_to_langfuse(trace_id, agent, retrieved_docs, prompt, response):
     payload = {

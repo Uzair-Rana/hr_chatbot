@@ -1,9 +1,12 @@
+# config/urls.py - THIS MUST BE CORRECT
+
 from django.contrib import admin
-from django.urls import path
-from chatbot.views import chatbot_api, home
+from django.urls import path, include
+
+# ❌ ENSURE THIS LINE IS DELETED or commented out: from . import views
 
 urlpatterns = [
-    path('', home),
     path('admin/', admin.site.urls),
-    path('api/chat/', chatbot_api),
+    # This line correctly routes to your chat_app's URL file
+    path('', include('chatbot.urls')),
 ]

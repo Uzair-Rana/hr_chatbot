@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HR Chatbot Tester</title>
+
+    <style>
+        body {
+            font-family: "Inter", Arial, sans-serif;
+            background: linear-gradient(135deg, #dfe9f3, #ffffff);
+            margin: 0;
+            padding: 50px 20px;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 34px;
+            font-weight: 700;
+            color: #2b4f81;
+            margin-bottom: 40px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .card {
+            max-width: 780px;
+            margin: 0 auto 30px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            animation: fadeIn 0.7s ease;
+        }
+
+        .label {
+            font-weight: 700;
+            color: #2b4f81;
+        }
+
+        .agent {
+            color: #1a73e8;
+            font-weight: 700;
+        }
+
+        form {
+            max-width: 780px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        input[type="text"] {
+            width: 65%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1px solid #ccd7e0;
+            font-size: 16px;
+            transition: 0.25s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #1a73e8;
+            box-shadow: 0 6px 14px rgba(26,115,232,0.2);
+        }
+
+        button {
+            padding: 14px 24px;
+            font-size: 16px;
+            background: linear-gradient(135deg, #1a73e8, #155bb5);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        }
+
+        hr {
+            max-width: 780px;
+            margin: 40px auto;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+
+        .user-question {
+            max-width: 780px;
+            margin: 0 auto;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        /* Fade Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+</head>
+<body>
+
+<h1>HR Chatbot Tester (Langfuse Traceable)</h1>
+
+<div class="card">
+    <div>
+        <span class="label">Agent Chosen:</span>
+        <span class="agent">{{ agent_used }}</span>
+    </div>
+    <div style="margin-top: 15px;">
+        <span class="label">Chatbot Answer:</span>
+        <p style="margin-top: 8px; font-size: 17px;">
+            {{ ai_response|default:"Ask me a question..." }}
+        </p>
+    </div>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="user_input" placeholder="Enter your question (e.g., PC Brille beantragen)">
+    <button type="submit">Ask</button>
+</form>
+
+<hr>
+
+{% if user_input %}
+<p class="user-question">You asked: <strong>{{ user_input }}</strong></p>
+{% endif %}
+
+</body>
+</html>
